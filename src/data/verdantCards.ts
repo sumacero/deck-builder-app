@@ -49,9 +49,17 @@ export const THOUSAND_YEAR_TREE: CardDefinition = {
 const copies = (card: CardDefinition, count: number): CardDefinition[] =>
   Array.from({ length: count }, () => card);
 
-/** リーネの初期デッキ。ストライクはラン開始時に草属性になる。ストライク・防御は効果はそのままで、絵だけ弓とムチの狩人用。 */
+/** リーネの初期ストライク。ダメージはカイル・ノアと同じ 5（強化は 7）。id は共通のままなので、融合の祭壇がストライクとして拾える。 */
+const VERDANT_STRIKE: CardDefinition = {
+  ...STRIKE,
+  art: 'strike-verdant',
+  effects: [{ kind: 'damage', amount: 5 }],
+  upgrade: { effects: [{ kind: 'damage', amount: 7 }] },
+};
+
+/** リーネの初期デッキ。ストライクはラン開始時に草属性になる。防御は共通の数値のまま、絵だけムチの狩人用。 */
 export const VERDANT_STARTER_DECK: CardDefinition[] = [
-  ...copies({ ...STRIKE, art: 'strike-verdant' }, 4),
+  ...copies(VERDANT_STRIKE, 4),
   ...copies({ ...DEFEND, art: 'defend-verdant' }, 4),
   SEED_ARROW,
 ];
