@@ -35,33 +35,34 @@ const FLOOR_SCALING = { start: 0.8, perFloor: 0.02 };
  * 章が進むほど敵だけ強くする（プレイヤー側の自動強化は無し）。
  * 2026-10-18: 「到達した章の通過率」が揃うよう調整（カイル any・上手い自動プレイで各章おおむね 24〜28%）。
  * 以前は 2・3 章の道中が急に跳ねて、到達分母の通過率が 23% → 17% → 6% と落ちていた。
+ * 2026-12-03: 体力の倍率だけ 1.2 倍。攻撃の倍率と、階ごとの 80%→100% はそのまま。
  */
 const CHAPTERS: ChapterDef[] = [
   {
     number: 1,
-    road: { hp: 1.15, power: 1.12 },
-    boss: { hp: 1, power: 1 },
+    road: { hp: 1.38, power: 1.12 },
+    boss: { hp: 1.2, power: 1 },
     greetingBefore: 'ようこそ、旅の人。',
     greetingAfter: '出発の前に、ひとつ贈り物を選んで。',
   },
   {
     number: 2,
-    road: { hp: 1.55, power: 1.35 },
-    boss: { hp: 1.3, power: 1.2 },
+    road: { hp: 1.86, power: 1.35 },
+    boss: { hp: 1.56, power: 1.2 },
     greetingBefore: '最初の地を抜けたのね。',
     greetingAfter: 'さあ、また選んで。',
   },
   {
     number: 3,
-    road: { hp: 2.3, power: 1.85 },
-    boss: { hp: 1.62, power: 1.4 },
+    road: { hp: 2.76, power: 1.85 },
+    boss: { hp: 1.94, power: 1.4 },
     greetingBefore: 'ここが最後の道。',
     greetingAfter: 'この地の主の先で、星を喰らう魔皇が待っている。私の灯りを持っていって。',
   },
 ];
 
 /** ラスボスの倍率（素の数値が章のボスより一段強い）。 */
-const FINAL_SCALE: ChapterScale = { hp: 1.95, power: 1.52 };
+const FINAL_SCALE: ChapterScale = { hp: 2.34, power: 1.52 };
 export const FINAL_BOSS = scaleEnemy(STAR_DEVOURER, FINAL_SCALE);
 
 const REGIONS: RegionDef[] = [
